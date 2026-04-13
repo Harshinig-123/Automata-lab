@@ -218,7 +218,7 @@ export default function TuringPage() {
           </Panel>
           <Panel>
             <Label>TM Definition</Label>
-            <div style={{ fontFamily:'var(--mono)', fontSize:10, lineHeight:2.1, color:'var(--text2)' }}>
+            <div style={{ fontFamily:'var(--mono)', fontSize:10, lineHeight:2.1, color:'#FFFFFF' }}>
               <div><span style={{color:'var(--primary)'}}>Q</span> = {'{'+tm.states.join(', ')+'}'}</div>
               <div><span style={{color:'var(--primary)'}}>Σ</span> = {'{'+tm.alphabet.join(', ')+'}'}</div>
               <div><span style={{color:'var(--primary)'}}>q₀</span> = {tm.start}</div>
@@ -226,7 +226,7 @@ export default function TuringPage() {
               <div><span style={{color:'var(--primary)'}}>qᵣ</span> = <span style={{color:'var(--gentle)'}}>{tm.reject}</span></div>
               <div><span style={{color:'var(--primary)'}}>⊔</span> = blank</div>
             </div>
-            <div style={{ marginTop:12, fontSize:11, color:'var(--text3)', lineHeight:1.7 }}>{tm.theory}</div>
+            <div style={{ marginTop:12, fontSize:11, color:'#FFFFFF', lineHeight:1.7 }}>{tm.theory}</div>
           </Panel>
         </div>
 

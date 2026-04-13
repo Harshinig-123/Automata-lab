@@ -3,11 +3,11 @@ import { motion } from 'framer-motion'
 
 export const Tag = ({ children, color = 'primary' }) => {
   const c = {
-    primary: { bg: 'rgba(173,235,179,0.2)', text: '#1A1A1A', border: 'rgba(173,235,179,0.5)' },
-    accent:  { bg: 'rgba(255,133,122,0.2)', text: '#1A1A1A', border: 'rgba(255,133,122,0.5)' },
-    warm:    { bg: 'rgba(235,174,230,0.2)', text: '#1A1A1A', border: 'rgba(235,174,230,0.5)' },
-    soft:    { bg: 'rgba(184,229,240,0.2)', text: '#1A1A1A', border: 'rgba(184,229,240,0.5)' },
-    gentle:  { bg: 'rgba(107,64,60,0.8)', text: '#FFFFFF', border: 'rgba(107,64,60,0.9)' },
+    primary: { bg: 'rgba(0,208,132,0.15)', text: '#00864A', border: 'rgba(0,208,132,0.5)' },
+    accent:  { bg: 'rgba(255,71,87,0.15)', text: '#C71C22', border: 'rgba(255,71,87,0.5)' },
+    warm:    { bg: 'rgba(255,107,157,0.15)', text: '#C71050', border: 'rgba(255,107,157,0.5)' },
+    soft:    { bg: 'rgba(0,180,216,0.15)', text: '#0070A8', border: 'rgba(0,180,216,0.5)' },
+    gentle:  { bg: 'rgba(255,183,3,0.2)', text: '#B27A00', border: 'rgba(255,183,3,0.6)' },
   }[color]
   return (
     <span style={{
@@ -22,11 +22,11 @@ export const Tag = ({ children, color = 'primary' }) => {
 
 export const Btn = ({ children, onClick, variant = 'ghost', disabled, style = {} }) => {
   const variants = {
-    primary: { background: 'var(--primary)',   color: '#1A1A1A', border: 'none', fontWeight: 600 },
-    ghost:   { background: 'var(--bg2)',      color: 'var(--text2)', border: '1px solid var(--line2)' },
-    accent:  { background: 'var(--accent)',    color: '#1A1A1A', border: 'none', fontWeight: 600 },
-    warm:    { background: 'var(--warm)',      color: '#1A1A1A', border: 'none', fontWeight: 600 },
-    soft:    { background: 'var(--soft)',      color: '#1A1A1A', border: 'none', fontWeight: 600 },
+    primary: { background: 'var(--primary)',   color: '#FFFFFF', border: 'none', fontWeight: 600 },
+    ghost:   { background: 'var(--bg3)',      color: 'var(--text)', border: '1px solid var(--line2)' },
+    accent:  { background: 'var(--accent)',    color: '#FFFFFF', border: 'none', fontWeight: 600 },
+    warm:    { background: 'var(--warm)',      color: '#FFFFFF', border: 'none', fontWeight: 600 },
+    soft:    { background: 'var(--soft)',      color: '#FFFFFF', border: 'none', fontWeight: 600 },
     gentle:  { background: 'var(--gentle)',    color: '#FFFFFF', border: 'none', fontWeight: 600 },
   }
   return (
@@ -51,6 +51,7 @@ export const Btn = ({ children, onClick, variant = 'ghost', disabled, style = {}
 export const Panel = ({ children, style = {}, accent }) => (
   <div style={{
     background: 'rgba(45,45,45,0.9)',
+    color: '#FFFFFF',
     border: `1px solid ${accent ? accent : 'var(--line2)'}`,
     borderRadius: 'var(--radius-lg)',
     padding: '1.5rem',
@@ -68,7 +69,7 @@ export const Panel = ({ children, style = {}, accent }) => (
 export const Label = ({ children }) => (
   <div style={{
     fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: '0.12em',
-    textTransform: 'uppercase', color: 'var(--text3)', marginBottom: 10,
+    textTransform: 'uppercase', marginBottom: 10,
   }}>{children}</div>
 )
 

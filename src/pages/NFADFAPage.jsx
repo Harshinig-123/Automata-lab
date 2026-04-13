@@ -121,7 +121,7 @@ const AutomatonDiagram = React.memo(function AutomatonDiagram({ states, transiti
                 return (
                   <g key={`${from}-${sym}-${to}`}>
                     <path d={`M${p1.x-15},${p1.y-15} C${lx-35},${ly-35} ${lx+35},${ly-35} ${p1.x+15},${p1.y-15}`}
-                      stroke={color} strokeWidth="1.5" fill="none" opacity="0.5" markerEnd="url(#arr-automaton)"/>
+                      stroke="black" strokeWidth="1.5" fill="none" opacity="0.5" markerEnd="url(#arr-automaton)"/>
                     <text x={lx} y={ly-42} textAnchor="middle" fontSize="11" fill={color} fontFamily="var(--mono)">{sym}</text>
                   </g>
                 )
@@ -242,16 +242,16 @@ export default function NFADFAPage() {
                   }}>{name}</motion.button>
               ))}
             </div>
-            <div style={{ marginTop:12, fontSize:11, color:'var(--text3)', lineHeight:1.7, fontFamily:'var(--mono)' }}>
+            <div style={{ marginTop:12, fontSize:11, color:'#FFFFFF', lineHeight:1.7, fontFamily:'var(--mono)' }}>
               {nfa.desc}
             </div>
           </Panel>
 
           <Panel>
             <Label>NFA Formal Definition</Label>
-            <div style={{ fontFamily:'var(--mono)', fontSize:11, lineHeight:2.2, color:'var(--text2)' }}>
+            <div style={{ fontFamily:'var(--mono)', fontSize:11, lineHeight:2.2, color:'#FFFFFF' }}>
               {[['Q','States',nfa.states.join(', ')],['Σ','Alphabet',nfa.alphabet.join(', ')],['q₀','Start',nfa.start],['F','Accept',nfa.accept.join(', ')]].map(([sym,name,val]) => (
-                <div key={sym}><span style={{ color:'var(--soft)' }}>{sym}</span> <span style={{ color:'var(--text3)' }}>({name})</span> = {'{'+val+'}'}</div>
+                <div key={sym}><span style={{ color:'var(--soft)' }}>{sym}</span> <span style={{ color:'#FFFFFF' }}>({name})</span> = {'{'+val+'}'}</div>
               ))}
             </div>
           </Panel>
@@ -273,7 +273,7 @@ export default function NFADFAPage() {
               <table style={{ width:'100%', borderCollapse:'collapse', fontFamily:'var(--mono)', fontSize:11 }}>
                 <thead>
                   <tr>
-                    <th style={{ padding:'6px 10px', textAlign:'left', color:'var(--text3)', borderBottom:'1px solid var(--line)' }}>State</th>
+                    <th style={{ padding:'6px 10px', textAlign:'left', color:'#FFFFFF', borderBottom:'1px solid var(--line)' }}>State</th>
                     {nfa.alphabet.map(a => <th key={a} style={{ padding:'6px 10px', color:'var(--soft)', borderBottom:'1px solid var(--line)' }}>{a}</th>)}
                   </tr>
                 </thead>
@@ -281,11 +281,11 @@ export default function NFADFAPage() {
                   {nfa.states.map(s => (
                     <tr key={s} onMouseEnter={() => setActiveNFAState(s)} onMouseLeave={() => setActiveNFAState(null)}
                       style={{ cursor:'default', background: activeNFAState===s ? 'rgba(168,193,180,0.1)' : 'transparent' }}>
-                      <td style={{ padding:'6px 10px', borderBottom:'1px solid var(--line)', color: nfa.accept.includes(s)?'var(--primary)':'var(--text)' }}>
+                      <td style={{ padding:'6px 10px', borderBottom:'1px solid var(--line)', color: nfa.accept.includes(s)?'var(--primary)':'#FFFFFF' }}>
                         {s===nfa.start ? '→ ' : ''}{nfa.accept.includes(s) ? '*' : ''}{s}
                       </td>
                       {nfa.alphabet.map(a => (
-                        <td key={a} style={{ padding:'6px 10px', borderBottom:'1px solid var(--line)', color:'var(--text2)', textAlign:'center' }}>
+                        <td key={a} style={{ padding:'6px 10px', borderBottom:'1px solid var(--line)', color:'#FFFFFF', textAlign:'center' }}>
                           {(nfa.transitions[s]?.[a] || []).join(',') || '—'}
                         </td>
                       ))}
@@ -293,7 +293,7 @@ export default function NFADFAPage() {
                   ))}
                 </tbody>
               </table>
-              <div style={{ marginTop:10, fontSize:10, color:'var(--text3)', fontFamily:'var(--mono)' }}>
+              <div style={{ marginTop:10, fontSize:10, color:'#FFFFFF', fontFamily:'var(--mono)' }}>
                 → = start state &nbsp; * = accept state
               </div>
             </Panel>
@@ -304,7 +304,7 @@ export default function NFADFAPage() {
             <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:14, flexWrap:'wrap', gap:8 }}>
               <div>
                 <Label>DFA via Subset Construction</Label>
-                <div style={{ fontSize:11, color:'var(--text3)', fontFamily:'var(--mono)' }}>
+                <div style={{ fontSize:11, color:'#FFFFFF', fontFamily:'var(--mono)' }}>
                   Each DFA state = set of NFA states reachable simultaneously
                 </div>
               </div>
@@ -314,13 +314,13 @@ export default function NFADFAPage() {
                   <Btn onClick={() => setStep(s => s + 1)} variant="primary">Next state +1</Btn>
                 )}
                 {dfaResult && step >= dfaResult.rows.length - 1 && (
-                  <Tag color="primary">Complete ✓</Tag>
+                  <Btn variant="primary" disabled>Complete ✓</Btn>
                 )}
               </div>
             </div>
 
             {!dfaResult && (
-              <div style={{ textAlign:'center', padding:'3rem', color:'var(--text3)', fontFamily:'var(--mono)', fontSize:12, border:'1px dashed var(--line)', borderRadius:10 }}>
+              <div style={{ textAlign:'center', padding:'3rem', color:'#FFFFFF', fontFamily:'var(--mono)', fontSize:12, border:'1px dashed var(--line)', borderRadius:10 }}>
                 Press "Convert NFA → DFA" to begin subset construction
               </div>
             )}
@@ -343,26 +343,26 @@ export default function NFADFAPage() {
                           initial={{ opacity:0, backgroundColor:'rgba(168,193,180,0.2)' }}
                           animate={{ opacity:1, backgroundColor: i===step ? 'rgba(168,193,180,0.1)' : 'transparent' }}
                           transition={{ duration:0.4 }}>
-                          <td style={{ padding:'8px 12px', borderBottom:'1px solid var(--line)', color:'var(--text)' }}>
+                          <td style={{ padding:'8px 12px', borderBottom:'1px solid var(--line)', color:'#FFFFFF' }}>
                             {i===0?'→ ':''}{'{'+row.state+'}'}
                           </td>
                           {dfaResult.syms.map(a => (
-                            <td key={a} style={{ padding:'8px 12px', borderBottom:'1px solid var(--line)', color:'var(--text2)', textAlign:'center' }}>
+                            <td key={a} style={{ padding:'8px 12px', borderBottom:'1px solid var(--line)', color:'#FFFFFF', textAlign:'center' }}>
                               {'{'+row.trans[a]+'}'}
                             </td>
                           ))}
-                          <td style={{ padding:'8px 12px', borderBottom:'1px solid var(--line)', color:'var(--text3)', fontSize:10 }}>
+                          <td style={{ padding:'8px 12px', borderBottom:'1px solid var(--line)', color:'#FFFFFF', fontSize:10 }}>
                             ε({'{'+row.nfaSet.join(',')+'}'}){row.nfaSet.length>0?'='+'{'+row.nfaSet.join(',')+'}':''}
                           </td>
                           <td style={{ padding:'8px 12px', borderBottom:'1px solid var(--line)', textAlign:'center' }}>
-                            {row.isAccept ? <span style={{ color:'var(--primary)' }}>★ Yes</span> : <span style={{ color:'var(--text3)' }}>No</span>}
+                            {row.isAccept ? <span style={{ color:'var(--primary)' }}>★ Yes</span> : <span style={{ color:'#FFFFFF' }}>No</span>}
                           </td>
                         </motion.tr>
                       ))}
                     </AnimatePresence>
                   </tbody>
                 </table>
-                <div style={{ marginTop:8, fontSize:10, color:'var(--text3)', fontFamily:'var(--mono)' }}>
+                <div style={{ marginTop:8, fontSize:10, color:'#FFFFFF', fontFamily:'var(--mono)' }}>
                   Discovered {visibleRows.length} / {dfaResult.rows.length} DFA states
                 </div>
               </div>

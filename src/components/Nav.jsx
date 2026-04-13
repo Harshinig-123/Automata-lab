@@ -23,9 +23,10 @@ export default function Nav() {
   return (
     <nav style={{
       position: 'fixed', top: 0, left: 0, right: 0, zIndex: 200,
-      background: scrolled ? 'rgba(26,26,26,0.95)' : 'transparent',
+      background: scrolled ? 'rgba(255, 255, 255, 0.92)' : 'transparent',
       borderBottom: scrolled ? '1px solid var(--line2)' : '1px solid transparent',
-      backdropFilter: scrolled ? 'blur(20px)' : 'none',
+      backdropFilter: scrolled ? 'blur(12px)' : 'none',
+      boxShadow: scrolled ? '0 2px 8px rgba(0, 0, 0, 0.08)' : 'none',
       padding: '0 2rem',
       display: 'flex', alignItems: 'center',
       height: 60, transition: 'all 0.3s ease',
@@ -37,7 +38,7 @@ export default function Nav() {
           background: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center',
           fontSize: 16, fontWeight: 600, color: 'var(--gentle)', fontFamily: 'var(--mono)',
         }}>∑</div>
-        <span style={{ fontFamily: 'var(--display)', fontWeight: 700, fontSize: 15, color: 'var(--text)', letterSpacing: '-0.02em' }}>
+        <span style={{ fontFamily: 'var(--display)', fontWeight: 700, fontSize: 20, color: 'var(--text)', letterSpacing: '-0.02em' }}>
           AutomataLab
         </span>
       </NavLink>
@@ -50,13 +51,13 @@ export default function Nav() {
               <div style={{
                 position: 'relative',
                 padding: '6px 14px', borderRadius: 8,
-                background: isActive ? 'rgba(173,235,179,0.25)' : 'transparent',
-                border: isActive ? '1px solid rgba(173,235,179,0.4)' : '1px solid transparent',
+                background: isActive ? 'rgba(0, 208, 132, 0.12)' : 'transparent',
+                border: isActive ? '1px solid rgba(0, 208, 132, 0.3)' : '1px solid transparent',
                 transition: 'all 0.15s',
               }}>
                 <span style={{
                   fontFamily: 'var(--mono)', fontSize: 10,
-                  color: isActive ? 'var(--gentle)' : 'var(--text3)',
+                  color: isActive ? 'var(--primary)' : 'var(--text3)',
                   display: 'block', lineHeight: 1, marginBottom: 1,
                 }}>{link.tag}</span>
                 <span style={{

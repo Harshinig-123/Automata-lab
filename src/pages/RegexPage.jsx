@@ -323,23 +323,23 @@ export default function RegexPage() {
 
           <Panel>
             <Label>Operator Precedence</Label>
-            <div style={{ fontFamily:'var(--mono)', fontSize:11, color:'var(--text2)', lineHeight:2 }}>
+            <div style={{ fontFamily:'var(--mono)', fontSize:11, color:'#FFFFFF', lineHeight:2 }}>
               <div><span style={{ color:'var(--primary)' }}>1st (highest)</span> — Kleene star *</div>
               <div><span style={{ color:'var(--soft)' }}>2nd</span> — Concatenation ·</div>
               <div><span style={{ color:'var(--warm)' }}>3rd (lowest)</span> — Union |</div>
-              <div style={{ marginTop:8, color:'var(--text3)', fontSize:10 }}>Parentheses override precedence</div>
+              <div style={{ marginTop:8, color:'#FFFFFF', fontSize:10 }}>Parentheses override precedence</div>
             </div>
           </Panel>
 
           <Panel>
             <Label>Key Theorem</Label>
-            <div style={{ fontSize:12, color:'var(--text2)', lineHeight:1.75 }}>
+            <div style={{ fontSize:12, color:'#FFFFFF', lineHeight:1.75 }}>
               For every regular expression R, Thompson's construction produces an ε-NFA N such that:
             </div>
             <div style={{ fontFamily:'var(--mono)', fontSize:12, color:'var(--primary)', marginTop:10, padding:'10px', background:'var(--bg)', borderRadius:8, border:'1px solid var(--line)', lineHeight:2 }}>
               L(N) = L(R)
             </div>
-            <div style={{ fontSize:11, color:'var(--text3)', marginTop:8, lineHeight:1.6 }}>
+            <div style={{ fontSize:11, color:'#FFFFFF', marginTop:8, lineHeight:1.6 }}>
               The NFA has exactly 2 × |R| states (one start + one accept per sub-expression).
             </div>
           </Panel>

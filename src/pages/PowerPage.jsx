@@ -85,7 +85,7 @@ const HierarchyBar = () => {
   ]
   return (
     <div style={{ marginBottom:20 }}>
-      <Label>Chomsky Hierarchy — Increasing Computational Power →</Label>
+      <Label style={{ color: 'rgb(5 0 0)' }}>Chomsky Hierarchy — Increasing Computational Power →</Label>
       <div style={{ display:'flex', height:80, borderRadius:12, overflow:'hidden', border:'1px solid var(--line)' }}>
         {levels.map((l,i) => (
           <div key={l.abbr} style={{
@@ -94,14 +94,14 @@ const HierarchyBar = () => {
             borderRight: i<levels.length-1 ? `1px solid ${l.color}30` : 'none',
             padding:'8px 12px', display:'flex', flexDirection:'column', justifyContent:'center',
           }}>
-            <div style={{ fontFamily:'var(--display)', fontSize:11, fontWeight:700, color:l.color, lineHeight:1.2 }}>{l.abbr}</div>
-            <div style={{ fontFamily:'var(--mono)', fontSize:9, color:'var(--text3)', marginTop:2 }}>{l.lang}</div>
+            <div style={{ fontFamily:'var(--display)', fontSize:11, fontWeight:700, color:'black', lineHeight:1.2 }}>{l.abbr}</div>
+            <div style={{ fontFamily:'var(--mono)', fontSize:9, color:'var(--text)', marginTop:2 }}>{l.lang}</div>
           </div>
         ))}
       </div>
       <div style={{ display:'flex', marginTop:4 }}>
         {levels.map((l,i) => (
-          <div key={l.abbr} style={{ flex: l.name.includes('Turing') ? '0 0 40%' : '0 0 20%', fontSize:10, fontFamily:'var(--mono)', color:'var(--text3)', paddingLeft:4 }}>
+          <div key={l.abbr} style={{ flex: l.name.includes('Turing') ? '0 0 40%' : '0 0 20%', fontSize:10, fontFamily:'var(--mono)', color:'var(--text2)', paddingLeft:4 }}>
             ⊂ {levels[i+1]?.abbr || '∅'}&nbsp;
           </div>
         ))}
@@ -169,7 +169,7 @@ export default function PowerPage() {
                   <span style={{ fontFamily:'var(--mono)', fontSize:13, color:'var(--primary)' }}>{demo.formal}</span>
                 </div>
                 <div style={{ fontFamily:'var(--display)', fontSize:20, fontWeight:700, marginBottom:8 }}>{demo.title}</div>
-                <p style={{ fontSize:13, color:'var(--text2)', lineHeight:1.75, maxWidth:600 }}>{demo.desc}</p>
+                <p style={{ fontSize:13, color:'#FFFFFF', lineHeight:1.75, maxWidth:600 }}>{demo.desc}</p>
               </div>
             </div>
             <div style={{ marginTop:14, padding:'10px 14px', background:'rgba(232,180,160,0.1)', borderRadius:8, border:'1px solid rgba(232,180,160,0.25)', fontFamily:'var(--mono)', fontSize:11, color:'var(--warm)' }}>
@@ -212,7 +212,7 @@ export default function PowerPage() {
                     {dfaRes?.reason}
                   </div>
                 </div>
-                <div style={{ fontSize:11, color:'var(--text3)', lineHeight:1.7, fontFamily:'var(--mono)' }}>
+                <div style={{ fontSize:11, color:'#FFFFFF', lineHeight:1.7, fontFamily:'var(--mono)' }}>
                   Memory: <span style={{ color:'var(--gentle)' }}>FINITE</span> — only the current state
                 </div>
               </Panel>
@@ -228,10 +228,10 @@ export default function PowerPage() {
                     {tmRes?.reason}
                   </div>
                 </div>
-                <div style={{ fontSize:11, color:'var(--text3)', lineHeight:1.7, fontFamily:'var(--mono)' }}>
+                <div style={{ fontSize:11, color:'#FFFFFF', lineHeight:1.7, fontFamily:'var(--mono)' }}>
                   Memory: <span style={{ color:'var(--primary)' }}>UNBOUNDED</span> — infinite tape
                 </div>
-                <div style={{ marginTop:10, fontSize:11, color:'var(--text2)', lineHeight:1.7 }}>
+                <div style={{ marginTop:10, fontSize:11, color:'#FFFFFF', lineHeight:1.7 }}>
                   Strategy: {demo.tmReason}
                 </div>
               </Panel>
@@ -256,14 +256,14 @@ export default function PowerPage() {
                   <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:16 }}>
                     <div>
                       <Label>Pumping Lemma Statement</Label>
-                      <div style={{ fontFamily:'var(--mono)', fontSize:11, lineHeight:2.2, padding:'14px', background:'var(--bg)', borderRadius:8, border:'1px solid var(--line)', color:'var(--text2)' }}>
+                      <div style={{ fontFamily:'var(--mono)', fontSize:11, lineHeight:2.2, padding:'14px', background:'var(--bg)', borderRadius:8, border:'1px solid var(--line)', color:'var(--text)' }}>
                         <div style={{ color:'var(--accent)', fontWeight:600, marginBottom:8 }}>∀ regular L, ∃ p (pumping length):</div>
                         <div>∀ w ∈ L with |w| ≥ p,</div>
                         <div>∃ decomposition w = xyz where:</div>
                         <div style={{ paddingLeft:16, color:'var(--soft)' }}>• |xy| ≤ p</div>
                         <div style={{ paddingLeft:16, color:'var(--soft)' }}>• |y| ≥ 1</div>
                         <div style={{ paddingLeft:16, color:'var(--soft)' }}>• ∀ i ≥ 0: xyⁱz ∈ L</div>
-                        <div style={{ marginTop:12, color:'var(--text3)' }}>
+                        <div style={{ marginTop:12, color:'var(--text)' }}>
                           To prove NOT regular: show the above fails for ALL splits.
                         </div>
                       </div>
@@ -279,8 +279,8 @@ export default function PowerPage() {
                           { label:'Contradiction', text: demo.pumping.conclusion },
                         ].map((item, i) => (
                           <div key={i} style={{ padding:'10px 12px', background:'var(--bg3)', borderRadius:8, borderLeft:`3px solid ${['var(--accent)','var(--soft)','var(--warm)','var(--gentle)','var(--primary)'][i]}` }}>
-                            <div style={{ fontFamily:'var(--mono)', fontSize:9, color:'var(--text3)', marginBottom:4, letterSpacing:'0.1em' }}>{item.label.toUpperCase()}</div>
-                            <div style={{ fontSize:12, color:'var(--text2)', lineHeight:1.6 }}>{item.text}</div>
+                            <div style={{ fontFamily:'var(--mono)', fontSize:9, color:'var(--text)', marginBottom:4, letterSpacing:'0.1em' }}>{item.label.toUpperCase()}</div>
+                            <div style={{ fontSize:12, color:'var(--text)', lineHeight:1.6 }}>{item.text}</div>
                           </div>
                         ))}
                       </div>
