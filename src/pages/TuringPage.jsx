@@ -223,7 +223,7 @@ export default function TuringPage() {
               <div><span style={{color:'var(--primary)'}}>Σ</span> = {'{'+tm.alphabet.join(', ')+'}'}</div>
               <div><span style={{color:'var(--primary)'}}>q₀</span> = {tm.start}</div>
               <div><span style={{color:'var(--primary)'}}>qₐ</span> = <span style={{color:'var(--primary)'}}>{tm.accept}</span></div>
-              <div><span style={{color:'var(--primary)'}}>qᵣ</span> = <span style={{color:'var(--gentle)'}}>{tm.reject}</span></div>
+              <div><span style={{color:'var(--primary)'}}>qᵣ</span> = <span style={{color:'#FFFFFF'}}>{tm.reject}</span></div>
               <div><span style={{color:'var(--primary)'}}>⊔</span> = blank</div>
             </div>
             <div style={{ marginTop:12, fontSize:11, color:'#FFFFFF', lineHeight:1.7 }}>{tm.theory}</div>
@@ -236,7 +236,7 @@ export default function TuringPage() {
               <div style={{ display:'flex', alignItems:'center', gap:12 }}>
                 <div style={{ fontFamily:'var(--mono)', fontSize:12, color:'var(--text3)' }}>State:</div>
                 <motion.div key={state} initial={{scale:0.85,opacity:0}} animate={{scale:1,opacity:1}}
-                  style={{ fontFamily:'var(--mono)', fontSize:14, fontWeight:600, color:status==='accepted'?'var(--primary)':status==='rejected'?'var(--gentle)':'var(--soft)',
+                  style={{ fontFamily:'var(--mono)', fontSize:14, fontWeight:600, color:status==='accepted'?'var(--primary)':status==='rejected'?'#FFFFFF':'var(--soft)',
                     padding:'4px 12px', background:'var(--bg)', borderRadius:6, border:'1px solid var(--line2)' }}>{state}</motion.div>
                 <div style={{ fontFamily:'var(--mono)', fontSize:10, color:SC[status] }}>{SL[status]}</div>
               </div>
@@ -297,8 +297,8 @@ export default function TuringPage() {
                     background:r.pass?'rgba(124,152,133,0.1)':'rgba(244,200,179,0.1)',
                     border:`1px solid ${r.pass?'rgba(124,152,133,0.3)':'rgba(244,200,179,0.25)'}`, fontFamily:'var(--mono)', fontSize:11 }}>
                     <div style={{ display:'flex', justifyContent:'space-between', marginBottom:4 }}>
-                      <span style={{ color:r.pass?'var(--primary)':'var(--gentle)', fontWeight:600 }}>{r.pass?'✓':'✗'} "{r.input||'ε'}"</span>
-                      <span style={{ color:r.actual==='accepted'?'var(--primary)':'var(--gentle)' }}>{r.actual}</span>
+                      <span style={{ color:r.pass?'var(--primary)':'#FFFFFF', fontWeight:600 }}>{r.pass?'✓':'✗'} "{r.input||'ε'}"</span>
+                      <span style={{ color:r.actual==='accepted'?'var(--primary)':'#FFFFFF' }}>{r.actual}</span>
                     </div>
                     <div style={{ color:'var(--text3)', fontSize:10 }}>{r.note}</div>
                     {!r.pass && <div style={{ color:'var(--warm)', fontSize:10, marginTop:2 }}>Expected: {r.expected}</div>}
@@ -342,7 +342,7 @@ export default function TuringPage() {
                     <span style={{color:'var(--text3)'}}>→w</span><span style={{color:'var(--warm)'}}>{h.write}</span>
                     <span style={{color:'var(--accent)'}}>{h.dir}</span>
                     <span style={{color:'var(--text3)'}}>→</span>
-                    <span style={{color:h.next===tm.accept?'var(--primary)':h.next===tm.reject?'var(--gentle)':'var(--text)'}}>{h.next}</span>
+                    <span style={{color:h.next===tm.accept?'var(--primary)':h.next===tm.reject?'#FFFFFF':'var(--text)'}}>{h.next}</span>
                   </div>
                 ))}
               </div>

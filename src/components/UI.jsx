@@ -3,11 +3,11 @@ import { motion } from 'framer-motion'
 
 export const Tag = ({ children, color = 'primary' }) => {
   const c = {
-    primary: { bg: 'rgba(0,208,132,0.15)', text: '#00864A', border: 'rgba(0,208,132,0.5)' },
-    accent:  { bg: 'rgba(255,71,87,0.15)', text: '#C71C22', border: 'rgba(255,71,87,0.5)' },
-    warm:    { bg: 'rgba(255,107,157,0.15)', text: '#C71050', border: 'rgba(255,107,157,0.5)' },
-    soft:    { bg: 'rgba(0,180,216,0.15)', text: '#0070A8', border: 'rgba(0,180,216,0.5)' },
-    gentle:  { bg: 'rgba(255,183,3,0.2)', text: '#B27A00', border: 'rgba(255,183,3,0.6)' },
+    primary: { bg: 'rgba(173,235,179,0.2)', text: '#1A1A1A', border: 'rgba(173,235,179,0.5)' },
+    accent:  { bg: 'rgba(255,133,122,0.2)', text: '#1A1A1A', border: 'rgba(255,133,122,0.5)' },
+    warm:    { bg: 'rgba(235,174,230,0.2)', text: '#1A1A1A', border: 'rgba(235,174,230,0.5)' },
+    soft:    { bg: 'rgba(184,229,240,0.2)', text: '#1A1A1A', border: 'rgba(184,229,240,0.5)' },
+    gentle:  { bg: 'rgba(107,64,60,0.8)', text: '#FFFFFF', border: 'rgba(107,64,60,0.9)' },
   }[color]
   return (
     <span style={{
@@ -102,7 +102,7 @@ export const ResultBanner = ({ ok, msg }) => (
       padding: '12px 16px', borderRadius: 12,
       background: ok ? 'rgba(173,235,179,0.2)' : 'rgba(255,133,122,0.2)',
       border: `1px solid ${ok ? 'rgba(173,235,179,0.4)' : 'rgba(255,133,122,0.4)'}`,
-      color: ok ? 'var(--gentle)' : 'var(--gentle)',
+      color: '#FFFFFF',
       fontFamily: 'var(--mono)', fontSize: 12, lineHeight: 1.7,
     }}>{msg}</motion.div>
 )

@@ -213,7 +213,7 @@ export default function PowerPage() {
                   </div>
                 </div>
                 <div style={{ fontSize:11, color:'#FFFFFF', lineHeight:1.7, fontFamily:'var(--mono)' }}>
-                  Memory: <span style={{ color:'var(--gentle)' }}>FINITE</span> — only the current state
+                  Memory: <span style={{ color:'#FFFFFF' }}>FINITE</span> — only the current state
                 </div>
               </Panel>
 
@@ -224,7 +224,7 @@ export default function PowerPage() {
                 </div>
                 <div style={{ padding:'20px', background: tmRes?.ok ? 'rgba(168,193,180,0.1)' : 'rgba(244,200,179,0.1)', borderRadius:10, border:`1px solid ${tmRes?.ok ? 'rgba(168,193,180,0.25)' : 'rgba(244,200,179,0.25)'}`, marginBottom:12 }}>
                   <div style={{ fontSize:32, marginBottom:8 }}>{tmRes?.ok ? '✓' : '✗'}</div>
-                  <div style={{ fontFamily:'var(--mono)', fontSize:11, color: tmRes?.ok ? 'var(--soft)' : 'var(--gentle)', lineHeight:1.7 }}>
+                  <div style={{ fontFamily:'var(--mono)', fontSize:11, color: tmRes?.ok ? 'var(--soft)' : '#FFFFFF', lineHeight:1.7 }}>
                     {tmRes?.reason}
                   </div>
                 </div>

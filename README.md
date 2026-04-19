@@ -25,20 +25,6 @@ npm install
 npm run dev
 ```
 
-## Deploy on Vercel
-
-1. Push this folder to a GitHub repository
-2. Go to [vercel.com](https://vercel.com) → New Project → Import repo
-3. Framework: **Vite** (auto-detected)
-4. Build command: `npm run build`
-5. Output directory: `dist`
-6. Click Deploy ✓
-
-## Deploy on Render
-
-1. New → Static Site → Connect repo
-2. Build command: `npm install && npm run build`
-3. Publish directory: `dist`
 
 ## Features
 
